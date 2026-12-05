@@ -83,12 +83,13 @@ powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\same_tb\run_al
 
 ## Future Improvements — Target SoC Roadmap
 
-Planned next-generation SoC expansion built around the existing 5-stage `pl_computer` core, L1 I/D-Caches, and UART/GPIO peripherals:
+Planned next-stage evolution of `RISCV-SoC` builds directly on the existing 5-stage `pl_computer` core, L1 caches, and UART/GPIO peripherals to form a full bus-based embedded microcontroller:
 
-<p align="center">
-  <img src="06_Documentation/future_target_soc_axi_apb_dma_irq.jpg" alt="Target SoC: Pipelined RV32I with AXI4-Lite, APB4, SPI, DMA and Interrupts" width="820"/>
-</p>
-
-- **Privilege & Traps:** Add a **CSR + Trap unit** (`mstatus`, `mie`, `mip`, `mtvec`, `mepc`, `mcause`, `mret`) handling external (`meip`) and timer (`mtip`) interrupts.
-- **Standard On-Chip Buses:** Add **AXI4-Lite** I/D-side adapters, round-robin **AXI4-Lite Interconnect**, and an **AXI-to-APB4 bridge** alongside **Data Cache invalidation** on DMA completion (`dc_invalidate`).
-- **DMA & New Peripherals:** Add a 2-master **DMA controller** (`0x1000_0040`–`0x1000_0053`), **SPI Master** (`0x1000_0020`), **Timer** (`mtime`/`mtimecmp` at `0x1000_0030`), **Interrupt Controller** (`0x1000_0060`), and **MMCM Clock/Reset** unit while scaling Instruction ROM & Data RAM to `4 KB` (`1024 × 32`).
+| Upgrade Area | Planned Additions | Purpose / Key Features |
+|---|---|---|
+| **CSR & Trap Unit** | `mstatus`, `mie`, `mip`, `mtvec`, `mepc`, `mcause`, `mret` | Enables RISC-V Machine-mode CSR instructions, external interrupts (`meip`), timer interrupts (`mtip`), and precise exception/trap handling inside `pl_computer` |
+| **On-Chip Bus Architecture** | **AXI4-Lite Interconnect**, I-side & D-side AXI4-Lite adapters, **AXI-to-APB4 Bridge** | Decouples core/cache buses from memory & peripherals with round-robin multi-master arbitration, address decoding, and `DECERR` response handling |
+| **Cache Coherency Hook** | `dc_invalidate` input on L1 D-Cache | Allows hardware invalidation of stale D-Cache lines automatically upon DMA transfer completion |
+| **DMA Controller** | 2nd AXI4-Lite Master (`0x1000_0040`–`0x1000_0053`) | Offloads memory-to-memory and peripheral (`dma_req` from UART/SPI) block transfers via `SRC`, `DST`, `LEN`, `CTRL`, and `STATUS` registers with `dma_irq` completion signaling |
+| **Expanded APB4 Peripherals** | **SPI Master** (`0x1000_0020`), **Timer** (`0x1000_0030`), **IRQ Controller** (`0x1000_0060`) | Adds Mode-0 SPI TX/RX (`SCLK`, `MOSI`, `MISO`, `CS`), memory-mapped `mtime`/`mtimecmp` timer interrupts, and centralized pending/enable interrupt aggregation alongside existing UART (`0x1000_0000`) & GPIO (`0x1000_0010`) |
+| **Memory & Clocking** | `4 KB` (`1024 × 32`) I-ROM / D-RAM slaves + MMCM clock & reset synchronizer | Scales on-chip memory capacity, improves L1 cache coverage (e.g., 128-line direct-mapped), and provides glitch-free FPGA clock/reset distribution |
