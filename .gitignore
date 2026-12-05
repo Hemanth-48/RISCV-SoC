@@ -1,4 +1,5 @@
-# Excluded cache variants (per request)
+# Excluded folders (per request)
+02_RISCV_With_Pipeline/sinc_reconstruction/
 03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/
 03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/
 

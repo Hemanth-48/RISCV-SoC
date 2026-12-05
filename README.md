@@ -13,7 +13,6 @@ A complete progression of **RV32I-subset RISC-V processor designs** implemented 
 | `01_RISCV_Without_Pipeline/same_tb/` | Unified `sum(1..100) = 5050` benchmark testbench for single-cycle & multi-cycle cores |
 | `02_RISCV_With_Pipeline/pipeline_without_peripherals/` | 5-stage pipelined RV32I core (`pl_computer`) with data forwarding and load-use hazard stall |
 | `02_RISCV_With_Pipeline/pipeline_with_peripherals/` | 5-stage pipelined RV32I core with memory-mapped **UART TX** (19200 baud @ 100 MHz) & **GPIO** (no caches) |
-| `02_RISCV_With_Pipeline/sinc_reconstruction/` | Fixed-point sinc reconstruction program running on the RISC-V core |
 | `02_RISCV_With_Pipeline/same_tb/` | Unified `sum(1..100) = 5050` benchmark (`same_prog.hex`) for both pipeline variants |
 | `03_RISCV_With_Caches/riscv_32b_cache_128b_mem/` | 5-stage pipelined core with **32 B I-cache & 32 B D-cache** (`8 x 1-word` direct-mapped lines), 128 B ROM/RAM, UART TX (9600 baud @ 50 MHz) & GPIO |
 | `03_RISCV_With_Caches/same_tb/` | Unified `sum(1..100) = 5050` cache benchmark (`same_prog.hex`, `tb_same_cache.v`) |
@@ -21,7 +20,7 @@ A complete progression of **RV32I-subset RISC-V processor designs** implemented 
 | `05_Cadence_Project/124ec0022_proj/` | Cadence ASIC synthesis & Place-and-Route (`WNS = +1.188 ns` post-route @ 100 MHz) |
 | `06_Documentation/` | Project specification, CPU reports, SkyWater report, and reference paper |
 
-> **Note:** `03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/` and `03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/`, along with simulation `build/` folders and `.vcd`/`.vvp`/`.wdb` dumps, are excluded from Git tracking via `.gitignore`.
+> **Note:** `02_RISCV_With_Pipeline/sinc_reconstruction/`, `03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/`, and `03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/`, along with simulation `build/` folders and `.vcd`/`.vvp`/`.wdb` dumps, are excluded from Git tracking via `.gitignore`.
 
 ---
 
@@ -55,7 +54,6 @@ powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\single_cycl
 powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\multi_cycle\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\pipeline_without_peripherals\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\pipeline_with_peripherals\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\sinc_reconstruction\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\03_RISCV_With_Caches\riscv_32b_cache_128b_mem\run_all.ps1
 ```
 
