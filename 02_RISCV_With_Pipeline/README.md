@@ -25,4 +25,4 @@ Implements a classic **5-stage pipelined RV32I-subset core** (`IF → ID → EX 
 - **Hazard Handling:**
   - Data forwarding from `EX/MEM` and `MEM/WB` into ALU operands (`fwda`, `fwdb`).
   - Automatic 1-cycle stall (`wpcir`) on load-use hazards.
-  - Control-flow flush (`cancel`) on taken branches and jumps (`jal`, `jalr`, `beq`, `bne`, `blt`, `bge`).
+  - Control-flow flush (`cancel`) on taken branches and jumps (`jal`, `jalr`, `beq`, `bne`).
