@@ -2,7 +2,11 @@
 
 RV32I-subset pipeline (IF / ID / EX / MEM / WB) with forwarding, load-use stall,
 128 B instruction ROM, 128 B data RAM, memory-mapped GPIO and UART (no I-cache / D-cache).
-Top module: **`pl_computer`**.  Block diagram: `docs/riscv_pipeline_block_diagram.png`.
+Top module: **`pl_computer`**.
+
+<p align="center">
+  <img src="./docs/riscv_pipeline_block_diagram.png" alt="5-Stage Pipelined Core with GPIO and UART" width="760"/>
+</p>
 
 ## Folder layout
 | Path | Contents |

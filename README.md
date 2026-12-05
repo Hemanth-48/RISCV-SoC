@@ -1,85 +1,80 @@
-# RISC-V Processor Architectures & RTL Implementations (RV32I)
+# RISCV-SoC — RV32I Processor Architectures, FPGA & ASIC Implementation
 
-A complete progression of **RV32I-subset RISC-V processor designs** implemented in Verilog HDL, verified with Icarus Verilog testbenches, synthesized on FPGA (Xilinx Vivado), and taken through ASIC RTL-to-GDSII physical design (Cadence).
+A complete, end-to-end **RV32I RISC-V processor and SoC project** progressing from foundational **Single-Cycle** and **Multi-Cycle** CPUs to a **5-Stage Pipelined Processor** with forwarding, hazard detection, **L1 I/D-Caches**, **UART & GPIO peripherals**, **Xilinx Vivado FPGA** implementation, and **Cadence Innovus RTL-to-GDSII** ASIC physical design.
 
----
-
-## Repository Structure
-
-| Folder | Description |
-|---|---|
-| `01_RISCV_Without_Pipeline/single_cycle/` | Single-cycle RV32I processor (`sc_computer`, 128 B instruction ROM, 128 B data RAM) |
-| `01_RISCV_Without_Pipeline/multi_cycle/` | Multi-cycle RV32I processor (`mc_computer`, shared 128 B memory) |
-| `01_RISCV_Without_Pipeline/same_tb/` | Unified `sum(1..100) = 5050` benchmark testbench for single-cycle & multi-cycle cores |
-| `02_RISCV_With_Pipeline/pipeline_without_peripherals/` | 5-stage pipelined RV32I core (`pl_computer`) with data forwarding and load-use hazard stall |
-| `02_RISCV_With_Pipeline/pipeline_with_peripherals/` | 5-stage pipelined RV32I core with memory-mapped **UART TX** (19200 baud @ 100 MHz) & **GPIO** (no caches) |
-| `02_RISCV_With_Pipeline/same_tb/` | Unified `sum(1..100) = 5050` benchmark (`same_prog.hex`) for both pipeline variants |
-| `03_RISCV_With_Caches/riscv_32b_cache_128b_mem/` | 5-stage pipelined core with **32 B I-cache & 32 B D-cache** (`8 x 1-word` direct-mapped lines), 128 B ROM/RAM, UART TX (9600 baud @ 50 MHz) & GPIO |
-| `03_RISCV_With_Caches/same_tb/` | Unified `sum(1..100) = 5050` cache benchmark (`same_prog.hex`, `tb_same_cache.v`) |
-| `04_Vivado_Project/riscv_demo/` | Xilinx Vivado FPGA implementation (`WNS = +0.856 ns` @ 50 MHz routed) |
-| `05_Cadence_Project/124ec0022_proj/` | Cadence ASIC synthesis & Place-and-Route (`WNS = +1.188 ns` post-route @ 100 MHz) |
-| `06_Documentation/` | Project specification, CPU reports, SkyWater report, and reference paper |
-
-> **Note:** `02_RISCV_With_Pipeline/sinc_reconstruction/`, `03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/`, and `03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/`, along with simulation `build/` folders and `.vcd`/`.vvp`/`.wdb` dumps, are excluded from Git tracking via `.gitignore`.
+<p align="center">
+  <img src="03_RISCV_With_Caches/riscv_32b_cache_128b_mem/docs/riscv_pipeline_block_diagram.png" alt="RISC-V 5-Stage Pipelined SoC Block Diagram" width="760"/>
+</p>
 
 ---
 
-## Unified Benchmark (`same_tb` — Sum 1 to 100)
+## Key Highlights
 
-All cores are verified against the same 11-instruction RV32I program (`same_prog.hex`) that computes:
-
-$$\sum_{i=1}^{100} i = 5050 \quad (\texttt{0x000013BA})$$
-
-in register `x7` and stores `5050` to data memory address `0x40` (`ram[16]`).
-
-| Core Variant | Cycles to Finish | Notes |
-|---|---:|---|
-| `01_RISCV_Without_Pipeline/single_cycle` | 505 | 1 CPI; 5 instructions/iteration × 100 + setup/exit |
-| `01_RISCV_Without_Pipeline/multi_cycle` | 1818 | Multi-cycle FSM per instruction |
-| `02_RISCV_With_Pipeline/pipeline_without_peripherals` | 606 | 5-stage pipeline; 1-cycle flush on taken loop branch (`jal`) |
-| `02_RISCV_With_Pipeline/pipeline_with_peripherals` | 606 | 5-stage pipeline + MMIO decode (no caches) |
-| `03_RISCV_With_Caches/riscv_32b_cache_128b_mem` | 640 | Includes cold I-cache miss fill penalties on initial loop fetch |
-
-*(While the pipeline takes slightly more clock cycles than single-cycle due to taken-branch flush cycles on a tight loop, pipelining shortens the critical path so the CPU runs at a much higher clock frequency.)*
+- **Multiple Microarchitectures:** Single-Cycle (`sc_computer`), Multi-Cycle (`mc_computer`), and 5-Stage Pipelined (`pl_computer`) RV32I cores written in clean, synthesizable Verilog HDL.
+- **Hazard Handling:** Full EX/MEM & MEM/WB forwarding plus automatic load-use stall and branch flush control.
+- **Memory & Peripherals:** Parameterized instruction ROM and data RAM, 32 B direct-mapped L1 I-cache and D-cache, memory-mapped **UART TX** (9600 / 19200 baud), and **GPIO** controller.
+- **Unified Benchmarking (`same_tb`):** All CPU variants verified on the exact same RV32I `sum(1..100) = 5050` benchmark using Icarus Verilog (`iverilog` / `vvp`).
+- **Hardware Implementation:**
+  - **FPGA (Xilinx Vivado 2025.1):** Targeted on Zynq-7020 (`7z020-clg484`), routed with **`WNS = +0.856 ns` @ 50 MHz**.
+  - **ASIC (Cadence Innovus 21.15):** Placed & routed (`14,541` standard cells, GDSII generated) with **`WNS = +1.188 ns` @ 100 MHz**.
 
 ---
 
-## Running Simulations
+## Repository Directory Map
 
-**Prerequisites:** [Icarus Verilog](https://bleyer.org/icarus/) (`iverilog`, `vvp`) on `PATH`.
+| Folder | Focus | Key Contents | Documentation |
+|---|---|---|---|
+| `01_RISCV_Without_Pipeline` | Baseline Cores | Single-cycle (`sc_computer`) & Multi-cycle (`mc_computer`) RV32I CPUs + `same_tb` | [Read More](./01_RISCV_Without_Pipeline/README.md) |
+| `02_RISCV_With_Pipeline` | 5-Stage Pipeline | Cacheless 5-stage core, hazard/forwarding logic, UART TX & GPIO SoC + `same_tb` | [Read More](./02_RISCV_With_Pipeline/README.md) |
+| `03_RISCV_With_Caches` | Cached SoC | 5-stage pipeline with 32 B L1 I-Cache & D-Cache, UART TX & GPIO + `same_tb` | [Read More](./03_RISCV_With_Caches/README.md) |
+| `04_Vivado_Project` | FPGA Flow | Xilinx Vivado project (`RISCV_DEMO.xpr`), XDC constraints & routed timing reports | [Read More](./04_Vivado_Project/README.md) |
+| `05_Cadence_Project` | ASIC Flow | Cadence Innovus floorplan, CTS, P&R (`pipe_cpu_pnr.gds`), timing & PnR visuals | [Read More](./05_Cadence_Project/README.md) |
+| `06_Documentation` | Reports & Papers | Problem spec, architecture manuals, SkyWater ASIC report & reference paper | [Read More](./06_Documentation/README.md) |
 
-### Run individual test suites (Windows PowerShell, inside `RISC-V_Project`)
+---
+
+## Architecture & Benchmark Comparison
+
+Every processor variant runs the same 11-instruction RV32I program (`sum(1..100) = 5050 = 0x000013BA`, stored to data memory `0x40`) under `same_tb/`:
+
+| Core Variant | Architecture | Memory / Cache | Cycles (`sum 1..100`) | Top Module |
+|---|---|---|---:|---|
+| [Single-Cycle](./01_RISCV_Without_Pipeline/single_cycle/README.md) | 1-stage combinational | 128 B I-ROM, 128 B D-RAM | **505** | `sc_computer` |
+| [Multi-Cycle](./01_RISCV_Without_Pipeline/multi_cycle/README.md) | FSM-controlled shared mem | 128 B unified RAM | **1,818** | `mc_computer` |
+| [Pipeline (Core Only)](./02_RISCV_With_Pipeline/pipeline_without_peripherals/README.md) | 5-stage (IF/ID/EX/MEM/WB) | 128 B I-ROM, 128 B D-RAM | **606** | `pl_computer` |
+| [Pipeline + Peripherals](./02_RISCV_With_Pipeline/pipeline_with_peripherals/README.md) | 5-stage + MMIO (UART/GPIO) | 128 B I-ROM, 128 B D-RAM | **606** | `pl_computer` |
+| [Pipeline + L1 Caches](./03_RISCV_With_Caches/riscv_32b_cache_128b_mem/README.md) | 5-stage + MMIO + Caches | 32 B I-Cache, 32 B D-Cache, 128 B mem | **640** | `pl_computer` |
+
+> **Why does the 5-stage pipeline take 606 cycles vs. 505 in single-cycle?**  
+> In a tight loop, each taken `jal x0, loop` incurs a 1-cycle branch flush penalty (6 cycles/iteration vs. 5). However, splitting logic across 5 stages shortens the critical path so the pipelined core achieves **50–100 MHz** on FPGA/ASIC.
+
+---
+
+## Physical Design Preview (Cadence Innovus)
+
+| Floorplan | Power Plan | Final Routed Layout |
+|---|---|---|
+| ![Floorplan](05_Cadence_Project/124ec0022_proj/synthesis/screenshots/01_floorplan.png) | ![Powerplan](05_Cadence_Project/124ec0022_proj/synthesis/screenshots/02_powerplan.png) | ![Routed](05_Cadence_Project/124ec0022_proj/synthesis/screenshots/05_routed.png) |
+
+---
+
+## Quick Start (Simulation)
+
+Install **[Icarus Verilog](https://bleyer.org/icarus/)** (`iverilog` and `vvp` on `PATH`), then run from `RISC-V_Project/` in Windows PowerShell:
+
 ```powershell
+# Baseline non-pipelined cores
 powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\single_cycle\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\multi_cycle\run_all.ps1
+
+# 5-stage pipelined cores
 powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\pipeline_without_peripherals\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\pipeline_with_peripherals\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\03_RISCV_With_Caches\riscv_32b_cache_128b_mem\run_all.ps1
-```
 
-### Run the unified `same_tb` benchmarks
-```powershell
+# Cached RISC-V SoC (32 B I/D-Cache + UART + GPIO)
+powershell -ExecutionPolicy Bypass -File .\03_RISCV_With_Caches\riscv_32b_cache_128b_mem\run_all.ps1
+
+# Unified sum(1..100) benchmarks
 powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\same_tb\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\same_tb\run_all.ps1
 ```
-
-To simulate only `riscv_32b_cache_128b_mem` with `same_tb` (without the excluded 256 B / 512 B cache folders):
-```powershell
-New-Item -ItemType Directory -Force .\03_RISCV_With_Caches\same_tb\build\riscv_32b_cache_128b_mem | Out-Null
-Copy-Item .\03_RISCV_With_Caches\riscv_32b_cache_128b_mem\rtl\*.v .\03_RISCV_With_Caches\same_tb\build\riscv_32b_cache_128b_mem\
-Copy-Item .\03_RISCV_With_Caches\same_tb\tb_same_cache.v, .\03_RISCV_With_Caches\same_tb\same_prog.hex .\03_RISCV_With_Caches\same_tb\build\riscv_32b_cache_128b_mem\
-Push-Location .\03_RISCV_With_Caches\same_tb\build\riscv_32b_cache_128b_mem
-iverilog -g2012 -I. -o sim tb_same_cache.v; vvp sim
-Pop-Location
-```
-
----
-
-## Documentation
-
-Full architectural details, reports, and waveforms/diagrams are located in `06_Documentation/`:
-- `problem.pdf`
-- `RISCV_Pipeline_CPU_Documentation.pdf`
-- `RISCV_Pipeline_CPU_Report_final.pdf`
-- `RISCV_SkyWater_Report.pdf`
-- `pipe_cpu_research_paper.pdf`
