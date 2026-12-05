@@ -28,13 +28,3 @@ Clean **5-stage pipelined RV32I-subset CPU** (`pl_computer`) without caches or p
 <p align="center">
   <img src="./docs/06_pl_computer_rv32i_datapath.png" alt="Full 5-Stage Pipelined RV32I Datapath" width="760"/>
 </p>
-
----
-
-## Simulation
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1
-```
-
-Expected output: `ALL 72 CHECKS PASSED`.

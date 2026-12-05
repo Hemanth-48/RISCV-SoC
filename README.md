@@ -58,29 +58,6 @@ Every processor variant runs the same 11-instruction RV32I program (`sum(1..100)
 
 ---
 
-## Quick Start (Simulation)
-
-Install **[Icarus Verilog](https://bleyer.org/icarus/)** (`iverilog` and `vvp` on `PATH`), then run from `RISC-V_Project/` in Windows PowerShell:
-
-```powershell
-# Baseline non-pipelined cores
-powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\single_cycle\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\multi_cycle\run_all.ps1
-
-# 5-stage pipelined cores
-powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\pipeline_without_peripherals\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\pipeline_with_peripherals\run_all.ps1
-
-# Cached RISC-V SoC (32 B I/D-Cache + UART + GPIO)
-powershell -ExecutionPolicy Bypass -File .\03_RISCV_With_Caches\riscv_32b_cache_128b_mem\run_all.ps1
-
-# Unified sum(1..100) benchmarks
-powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\same_tb\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\same_tb\run_all.ps1
-```
-
----
-
 ## Future Improvements — Target SoC Roadmap
 
 Planned next-stage evolution of `RISCV-SoC` builds directly on the existing 5-stage `pl_computer` core, L1 caches, and UART/GPIO peripherals to form a full bus-based embedded microcontroller:

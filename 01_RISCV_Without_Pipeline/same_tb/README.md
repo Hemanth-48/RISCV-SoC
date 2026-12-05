@@ -17,10 +17,6 @@ Compares the **Single-Cycle (`sc_computer`)** and **Multi-Cycle (`mc_computer`)*
 
 ## Expected Results
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1
-```
-
 | Core | Final Result (`x7` / `mem[0x40]`) | Cycles to Finish | Status |
 |---|---:|---:|---|
 | `single_cycle` | `5050` | **505** | `PASS` |

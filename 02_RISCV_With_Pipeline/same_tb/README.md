@@ -18,10 +18,6 @@ Runs the shared **11-instruction RV32I `sum(1..100) = 5050` benchmark** (`same_p
 
 ## Expected Results
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1
-```
-
 | Core Variant | Final Result (`x7` / `mem[0x40]`) | Cycles to Finish | Status |
 |---|---:|---:|---|
 | `pipeline_without_peripherals` | `5050` | **606** | `PASS` |

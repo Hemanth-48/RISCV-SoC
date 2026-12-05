@@ -22,13 +22,3 @@ Baseline **RV32I-subset processor implementations** without pipelining, designed
 | **Memory** | Harvard-style split (`sc_instr_mem` + `sc_dmem`) | Unified single memory (`mc_mem`) |
 | **Control Unit** | Purely combinational (`sc_control_unit`) | Finite State Machine (`mc_control_unit`) |
 | **Critical Path** | Long (IF → ID → EX → MEM → WB in one period) | Short (one stage/step per cycle) |
-
----
-
-## Quick Run (PowerShell)
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\single_cycle\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\multi_cycle\run_all.ps1
-powershell -ExecutionPolicy Bypass -File .\same_tb\run_all.ps1
-```

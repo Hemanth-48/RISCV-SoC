@@ -14,7 +14,7 @@ An **FSM-controlled Multi-Cycle RV32I-subset processor** that splits instruction
 |---|---|
 | `rtl/` | 15 synthesizable Verilog modules (`mc_computer.v` top level) |
 | `tb/` | Self-checking testbench (`mc_computer_tb.v`) |
-| `docs/` | Architecture & FSM diagrams (`02`–`05_*.png`) |
+| `docs/` | Architecture & FSM diagrams (`03`–`05_*.png`) |
 | `run_all.ps1` | Icarus Verilog compilation & simulation script |
 
 ---
@@ -29,13 +29,3 @@ An **FSM-controlled Multi-Cycle RV32I-subset processor** that splits instruction
 <p align="center">
   <img src="./docs/05_mc_control_unit_fsm.png" alt="Multi-Cycle Control Unit FSM" width="700"/>
 </p>
-
----
-
-## Simulation
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1
-```
-
-Expected output: `PASS: Final PC = 56 (0x00000038)`, `x7 (sum) via reg_file = 60`.

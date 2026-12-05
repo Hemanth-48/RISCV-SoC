@@ -15,16 +15,12 @@ Top module: **`pl_computer`**.
 | `rtl_test_variants/` | `pl_instr_mem_oldprog.v` — ROM holding the old array-sum program (test only, **not** for synthesis). |
 | `tb/` | Testbenches + program images (`test.hex`, `demo_fast.hex`). |
 | `tools/make_test_hex.py` | Tiny assembler that generates `tb/test.hex`. |
-| `docs/` | Block diagram (PNG + SVG). |
+| `docs/` | Block diagram (PNG). |
 | `run_all.sh`, `run_all.ps1` | One-command regression (Icarus Verilog). |
 
-## Run the tests
-Needs Icarus Verilog (`iverilog`, `vvp`) on PATH.
-```
-./run_all.sh                                             # Linux / macOS / Git-Bash
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1   # Windows PowerShell
-```
-Expected: `passed: 6   failed: 0`.  Logs are in `build/<test>/log.txt`.
+## Verification Testbenches
+
+Expected: `passed: 6   failed: 0`.
 
 | Test | Testbench | What it proves |
 |---|---|---|
