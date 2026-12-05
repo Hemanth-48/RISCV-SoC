@@ -1,0 +1,7 @@
+0.7
+2020.2
+May 22 2025
+00:13:55
+D:/Vivado/RISCV_DEMO/RISCV_DEMO.sim/sim_1/behav/xsim/glbl.v,1741209010,verilog,,,,glbl,,,,,,,,
+D:/Vivado/RISCV_DEMO/RISCV_DEMO.srcs/sim_1/new/pipe_cpu_tb.v,1793091361,verilog,,,,pipe_cpu_tb,,,C:/Xilinx/2025.1/Vivado/data/rsb/busdef,,,,,
+D:/Vivado/RISCV_DEMO/RISCV_DEMO.srcs/sources_1/new/pipe_cpu.v,1793117281,verilog,,D:/Vivado/RISCV_DEMO/RISCV_DEMO.srcs/sim_1/new/pipe_cpu_tb.v,,Dmem;address_decoder;alu;baud_rate_gen;branch_addr;d_cache;dff_32;equ;gpio_controller;i_cache;imme;jal_addr;jalr_addr;mem_latency;mux_2x1;mux_4x1;p4;pip_idcu;pip_instmem;pipe_cpu;pipe_dex;pipe_emem;pipe_exe;pipe_id;pipe_if;pipe_ir;pipe_mem;pipe_mwb;pipe_pc;pipe_wb;regfile;top;uart_mmio;uart_tx,,,C:/Xilinx/2025.1/Vivado/data/rsb/busdef,,,,,

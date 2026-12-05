@@ -1,0 +1,17 @@
+# Excluded cache variants (per request)
+03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/
+03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/
+
+# Simulation build directories and waveform dumps
+build/
+**/build/
+*.vcd
+*.vvp
+*.wdb
+sim
+
+# Vivado / OS / Windows temporary files
+.Xil/
+.DS_Store
+Thumbs.db
+*.lnk

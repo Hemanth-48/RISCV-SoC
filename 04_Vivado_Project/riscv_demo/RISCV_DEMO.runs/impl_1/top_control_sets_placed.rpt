@@ -1,0 +1,155 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Wed Oct 28 13:37:05 2026
+| Host         : LAPTOP-AU2KQI16 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_control_sets_placed.rpt
+| Design       : top
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    77 |
+|    Minimum number of control sets                        |    77 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    35 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    77 |
+| >= 0 to < 4        |     2 |
+| >= 4 to < 6        |     2 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     1 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    71 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               2 |            1 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |             131 |           37 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |            2400 |          859 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------+------------------------------------+-------------------------------------------------+------------------+----------------+--------------+
+| Clock Signal |            Enable Signal           |                 Set/Reset Signal                | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------+------------------------------------+-------------------------------------------------+------------------+----------------+--------------+
+|  clk_50      | u_cpu/u_mem/u_uart/u_tx/tx_i_1_n_0 | u_cpu/u_mem/u_dmem/SR[0]                        |                1 |              1 |         1.00 |
+|  clk_50      |                                    |                                                 |                1 |              2 |         2.00 |
+|  clk_50      |                                    | u_cpu/u_if/u_ilat/cnt[3]_i_1_n_0                |                1 |              4 |         4.00 |
+|  clk_50      |                                    | u_cpu/u_mem/u_dcache/mwmem_reg[0]               |                2 |              4 |         2.00 |
+|  clk_50      | u_cpu/u_mem/u_uart/u_tx/data_0     | u_cpu/u_mem/u_dmem/SR[0]                        |                1 |              8 |         8.00 |
+|  clk_50      |                                    | u_cpu/u_mem/u_uart/u_baud/counter_tx[0]_i_1_n_0 |                4 |             13 |         3.25 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_18[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |                4 |             16 |         4.00 |
+|  clk_50      | u_cpu/u_emem/mal_reg[0]_1[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                4 |             16 |         4.00 |
+| ~clk_50      | u_cpu/u_mwb/E[0]                   | u_cpu/u_mem/u_dmem/SR[0]                        |               15 |             32 |         2.13 |
+|  clk_50      | u_cpu/u_ir/ir_reg/ecancel_reg_1[0] | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_4[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_15[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |                8 |             32 |         4.00 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_13[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_1[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_3[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_17[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_2[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_14[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_12[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               16 |             32 |         2.00 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_16[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_11[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+|  clk_50      | u_cpu/u_emem/mal_reg[2]_0[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                8 |             32 |         4.00 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_11[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_11[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |                6 |             32 |         5.33 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_9[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               15 |             32 |         2.13 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_9[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               14 |             32 |         2.29 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_0[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               14 |             32 |         2.29 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_2[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               12 |             32 |         2.67 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_1[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               20 |             32 |         1.60 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_10[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               12 |             32 |         2.67 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_4[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+|  clk_50      | u_cpu/u_emem/mal_reg[6]_2[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_10[0]      | u_cpu/u_mem/u_dmem/SR[0]                        |               12 |             32 |         2.67 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_3[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                7 |             32 |         4.57 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_8[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_8[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+|  clk_50      | u_cpu/u_emem/mal_reg[6]_3[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               22 |             32 |         1.45 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_7[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_5[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[5]_6[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+|  clk_50      | u_cpu/u_emem/mal_reg[4]_2[0]       | u_cpu/u_mem/u_dmem/SR[0]                        |                6 |             32 |         5.33 |
+|  clk_50      | u_cpu/u_emem/E[0]                  | u_cpu/u_mem/u_dmem/SR[0]                        |               15 |             32 |         2.13 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_13[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_18[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_2[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               14 |             32 |         2.29 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_28[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_19[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               12 |             32 |         2.67 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_15[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_23[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               15 |             32 |         2.13 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_14[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_21[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               17 |             32 |         1.88 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_11[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_12[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_16[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_27[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_25[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_24[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               14 |             32 |         2.29 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_17[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               14 |             32 |         2.29 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_29[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |                7 |             32 |         4.57 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_20[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |                9 |             32 |         3.56 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_3[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |                8 |             32 |         4.00 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_4[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_22[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               18 |             32 |         1.78 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_26[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               12 |             32 |         2.67 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_5[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_6[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_7[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_8[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               13 |             32 |         2.46 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_9[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               10 |             32 |         3.20 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_1[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               14 |             32 |         2.29 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_0[0]         | u_cpu/u_mem/u_dmem/SR[0]                        |               17 |             32 |         1.88 |
+| ~clk_50      | u_cpu/u_mwb/wwreg_reg_10[0]        | u_cpu/u_mem/u_dmem/SR[0]                        |               11 |             32 |         2.91 |
+|  clk_50      | u_cpu/u_if/u_ilat/cnt_reg[3]_0     |                                                 |               14 |             55 |         3.93 |
+|  clk_50      | u_cpu/u_emem/mwmem_reg_0           |                                                 |               19 |             59 |         3.11 |
+|  clk_50      | u_cpu/u_dex/E[0]                   | u_cpu/u_mem/u_dmem/SR[0]                        |               30 |             92 |         3.07 |
+|  clk_50      |                                    | u_cpu/u_mem/u_dmem/SR[0]                        |               30 |            110 |         3.67 |
+|  clk_50      | u_cpu/u_emem/en                    | u_cpu/u_mem/u_dmem/SR[0]                        |               73 |            219 |         3.00 |
++--------------+------------------------------------+-------------------------------------------------+------------------+----------------+--------------+
+
+
