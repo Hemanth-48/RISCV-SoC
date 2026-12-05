@@ -1,1 +1,0 @@
-/home/vlsi1/Documents/124ec0022_proj/synthesis/db/06_final.enc.dat/mmmc/views/view_worst/latency.sdc

@@ -1,6 +1,6 @@
 # Cadence Innovus PnR Project (`pipe_cpu` — `124ec0022_proj`)
 
-Full **RTL-to-GDSII** Place-and-Route database, timing/area/power/DRC reports, final GDSII/DEF/SDF deliverables, and layout screenshots generated with **Cadence Innovus 21.15-s110_1**.
+Full **RTL-to-GDSII** Place-and-Route timing/area/power/DRC reports, final GDSII/DEF/SDF deliverables, and layout screenshots generated with **Cadence Innovus 21.15-s110_1**.
 
 ---
 
@@ -18,10 +18,7 @@ Full **RTL-to-GDSII** Place-and-Route database, timing/area/power/DRC reports, f
 
 | Path | Contents |
 |---|---|
-| `foundary/` | Standard cell libraries (`fast_vdd1v0_basicCells.lib`, `slow_vdd1v0_basicCells.lib`) and LEF (`gsclib045_macro.lef`) |
-| `proj/` | Synthesis netlist, constraints, and `top.mtarpt` |
-| `synthesis/run_pnr.tcl`, `mmmc.tcl` | Innovus PnR and Multi-Mode Multi-Corner setup scripts |
-| `synthesis/db/` | Saved checkpoints (`01_floorplan` through `06_final`) |
+| `proj/` | RTL (`pipe_cpu.v`), synthesized netlist (`netlist.v`), SDC constraints (`out_constraint.sdc`), and `top.mtarpt` |
 | `synthesis/outputs/` | Final `pipe_cpu_pnr.gds`, `pipe_cpu_pnr.def`, `pipe_cpu_pnr.sdf`, and post-PnR Verilog `pipe_cpu_pnr.v` |
 | `synthesis/reports/` | Placement, CTS skew, DRC, connectivity, antenna, area, power, and setup/hold reports (`01`–`10`) |
 | `synthesis/timingReports/` | Pre-CTS, Post-CTS, and Post-Route `.summary.gz` / `.tarpt.gz` timing signoff reports |
