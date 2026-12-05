@@ -78,3 +78,17 @@ powershell -ExecutionPolicy Bypass -File .\03_RISCV_With_Caches\riscv_32b_cache_
 powershell -ExecutionPolicy Bypass -File .\01_RISCV_Without_Pipeline\same_tb\run_all.ps1
 powershell -ExecutionPolicy Bypass -File .\02_RISCV_With_Pipeline\same_tb\run_all.ps1
 ```
+
+---
+
+## Future Improvements — Target SoC Roadmap
+
+Planned next-generation SoC expansion built around the existing 5-stage `pl_computer` core, L1 I/D-Caches, and UART/GPIO peripherals:
+
+<p align="center">
+  <img src="06_Documentation/future_target_soc_axi_apb_dma_irq.jpg" alt="Target SoC: Pipelined RV32I with AXI4-Lite, APB4, SPI, DMA and Interrupts" width="820"/>
+</p>
+
+- **Privilege & Traps:** Add a **CSR + Trap unit** (`mstatus`, `mie`, `mip`, `mtvec`, `mepc`, `mcause`, `mret`) handling external (`meip`) and timer (`mtip`) interrupts.
+- **Standard On-Chip Buses:** Add **AXI4-Lite** I/D-side adapters, round-robin **AXI4-Lite Interconnect**, and an **AXI-to-APB4 bridge** alongside **Data Cache invalidation** on DMA completion (`dc_invalidate`).
+- **DMA & New Peripherals:** Add a 2-master **DMA controller** (`0x1000_0040`–`0x1000_0053`), **SPI Master** (`0x1000_0020`), **Timer** (`mtime`/`mtimecmp` at `0x1000_0030`), **Interrupt Controller** (`0x1000_0060`), and **MMCM Clock/Reset** unit while scaling Instruction ROM & Data RAM to `4 KB` (`1024 × 32`).
