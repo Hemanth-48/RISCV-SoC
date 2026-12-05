@@ -11,7 +11,6 @@ Compares the **Single-Cycle (`sc_computer`)** and **Multi-Cycle (`mc_computer`)*
 | `sc_instr_mem_same.v` | Drop-in 11-instruction ROM image (`0x00`–`0x28`) for `sc_computer` |
 | `tb_same_sc.v` | Benchmark testbench for `single_cycle` |
 | `tb_same_mc.v` | Benchmark testbench for `multi_cycle` (loads instructions into `mc_mem`) |
-| `run_all.ps1` | Builds and runs both cores and reports cycle counts |
 
 ---
 

@@ -10,7 +10,6 @@ Tests the cached 5-stage pipelined SoC (`pl_computer` with `i_cache` and `d_cach
 |---|---|
 | `same_prog.hex` | Assembled 11-word RV32I machine code (`0x00`–`0x28`) computing `sum(1..100) = 5050` |
 | `tb_same_cache.v` | Benchmark testbench verifying `x7 = 5050` and data memory `ram[0x40] = 5050` |
-| `run_all.ps1` | PowerShell automation script |
 
 ---
 

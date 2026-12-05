@@ -15,7 +15,6 @@ An **FSM-controlled Multi-Cycle RV32I-subset processor** that splits instruction
 | `rtl/` | 15 synthesizable Verilog modules (`mc_computer.v` top level) |
 | `tb/` | Self-checking testbench (`mc_computer_tb.v`) |
 | `docs/` | Architecture & FSM diagrams (`03`–`05_*.png`) |
-| `run_all.ps1` | Icarus Verilog compilation & simulation script |
 
 ---
 

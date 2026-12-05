@@ -15,7 +15,6 @@ Clean **5-stage pipelined RV32I-subset CPU** (`pl_computer`) without caches or p
 | `rtl/` | 22 synthesizable Verilog modules (`pl_computer.v` top level) |
 | `tb/` | 72-check regression testbench (`pl_computer_tb.v`) |
 | `docs/` | Full pipelined datapath diagram (`06_pl_computer_rv32i_datapath.png`) |
-| `run_all.ps1` | Verification automation script |
 
 ---
 

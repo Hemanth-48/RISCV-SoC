@@ -1,7 +1,8 @@
-# Excluded folders (per request)
+# Excluded folders & local runner scripts (per request)
 02_RISCV_With_Pipeline/sinc_reconstruction/
 03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/
 03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/
+run_all.ps1
 
 # Simulation build directories and waveform dumps
 build/

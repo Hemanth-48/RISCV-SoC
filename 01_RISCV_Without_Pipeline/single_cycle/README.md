@@ -15,7 +15,6 @@ A classic **Single-Cycle RV32I-subset processor** where instruction fetch, decod
 | `rtl/` | 14 synthesizable Verilog modules (`sc_computer.v` top level) |
 | `tb/` | Self-checking testbench (`sc_computer_tb.v`) |
 | `docs/` | Datapath & block diagrams (`02_sc_computer_datapath.png`, `03_sc_cpu_imem_dmem_block.png`) |
-| `run_all.ps1` | Icarus Verilog compilation & simulation script |
 
 ---
 

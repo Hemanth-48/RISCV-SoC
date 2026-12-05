@@ -12,7 +12,6 @@ Runs the shared **11-instruction RV32I `sum(1..100) = 5050` benchmark** (`same_p
 | `pl_instr_mem_same.v` | Drop-in combinational ROM wrapper for `pipeline_without_peripherals` |
 | `tb_same_pl_nop.v` | Benchmark testbench for `pipeline_without_peripherals` |
 | `tb_same_pl_periph.v` | Benchmark testbench for `pipeline_with_peripherals` (passes `IMEM_INIT_FILE="same_prog.hex"`) |
-| `run_all.ps1` | Builds and runs both cores and verifies `x7 = 5050` and `ram[0x40] = 5050` |
 
 ---
 

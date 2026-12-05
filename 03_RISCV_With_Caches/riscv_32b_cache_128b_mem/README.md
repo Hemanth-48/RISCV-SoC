@@ -16,7 +16,7 @@ Top module: **`pl_computer`**.
 | `tb/` | Testbenches + program images (`test.hex`, `demo_fast.hex`). |
 | `tools/make_test_hex.py` | Tiny assembler that generates `tb/test.hex`. |
 | `docs/` | Block diagram (PNG). |
-| `run_all.sh`, `run_all.ps1` | One-command regression (Icarus Verilog). |
+| `run_all.sh` | One-command regression (Icarus Verilog). |
 
 ## Verification Testbenches
 
@@ -28,7 +28,7 @@ Expected: `passed: 8   failed: 0`.
 | `bigmem_*` (3 configs) | `tb_bigmem.v` | Code executes from the top of the ROM (0xC00); RAM written/read at 0x000, 0x100, 0xFFC; D-cache line conflicts; load-use hazard; ROM loaded via `IMEM_INIT_FILE`. |
 | `demo_uart` | `tb_demo_uart.v` | Demo program transmits `ABCDEFGHABCDEFGH` at 19200 8N1, LED toggles, GPIO direction = 0xFF. Uses `demo_fast.hex` (shortened LED delay for simulation only). |
 
-To run a single test by hand, copy the commands for it from `run_all.sh` / `run_all.ps1` (each test = copy `rtl/*.v` + testbench + hex files into a folder, then `iverilog -g2012 -I. -o sim <tb>.v` and `vvp sim`; the old-program tests first replace `pl_instr_mem.v` with `rtl_test_variants/pl_instr_mem_oldprog.v`).
+To run a single test by hand, copy the commands for it from `run_all.sh` (each test = copy `rtl/*.v` + testbench + hex files into a folder, then `iverilog -g2012 -I. -o sim <tb>.v` and `vvp sim`; the old-program tests first replace `pl_instr_mem.v` with `rtl_test_variants/pl_instr_mem_oldprog.v`).
 Testbench macros `-DIIDX= -DILAT= -DDIDX= -DIMA= -DDMA=` override cache/memory sizes.
 
 ## Sizes (parameters of `pl_computer`)
@@ -61,4 +61,4 @@ Testbench macros `-DIIDX= -DILAT= -DDIDX= -DIMA= -DDMA=` override cache/memory s
 * Vivado: add all of `rtl/*.v`, top = `pl_computer`, 50 MHz clock (`UART_CLK_FREQ` = 50_000_000, 9600 baud). No constraints file is included. The memories and cache arrays read combinationally, so expect LUT-RAM, not block RAM; check utilisation and timing after synthesis.
 * The built-in demo's LED delay (`lui x13,0x400`) is ~170 ms of real time; `demo_fast.hex` shortens it for simulation.
 * Icarus prints a harmless `$readmemh ... Not enough words` warning when a hex file is shorter than the ROM.
-* Verified with Icarus Verilog 12.0 (`-g2012`). `run_all.ps1` mirrors `run_all.sh`; only the `.sh` was executed during development.
+* Verified with Icarus Verilog 12.0 (`-g2012`).
