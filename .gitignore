@@ -3,6 +3,7 @@
 03_RISCV_With_Caches/riscv_256b_cache_8kb_mem/
 03_RISCV_With_Caches/riscv_512b_cache_8kb_mem/
 run_all.ps1
+run_all.sh
 
 # Simulation build directories and waveform dumps
 build/
