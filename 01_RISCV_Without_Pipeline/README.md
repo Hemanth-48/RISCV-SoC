@@ -16,10 +16,6 @@ Baseline **RV32I-subset processor implementations** without pipelining, designed
 
 ## Architecture Comparison
 
-<p align="center">
-  <img src="./multi_cycle/docs/01_single_vs_multicycle_stages.png" alt="Single-Cycle vs Multi-Cycle Comparison" width="720"/>
-</p>
-
 | Metric | Single-Cycle (`sc_computer`) | Multi-Cycle (`mc_computer`) |
 |---|---|---|
 | **Clocking** | Every instruction completes in 1 clock cycle | Instructions span 3–5 FSM states |
