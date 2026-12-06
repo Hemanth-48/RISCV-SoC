@@ -1,6 +1,6 @@
 # 02 — 5-Stage Pipelined RISC-V Processors (`pl_computer`)
 
-Implements a classic **5-stage pipelined RV32I-subset core** (`IF → ID → EX → MEM → WB`) with data forwarding, load-use stall detection, and branch flush control — available both as a standalone CPU core and as a memory-mapped SoC with **UART TX** and **GPIO**.
+Implements a classic **5-stage pipelined RV32I-subset core** (`IF → ID → EX → MEM → WB`) with data forwarding, load-use stall detection, and branch flush control — available both as a standalone CPU core and as a memory-mapped SoC with **UART TX** and **GPIO** peripherals.
 
 <p align="center">
   <img src="./pipeline_without_peripherals/docs/06_pl_computer_rv32i_datapath.png" alt="5-Stage Pipelined RV32I Datapath" width="760"/>
